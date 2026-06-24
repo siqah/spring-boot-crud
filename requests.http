@@ -1,5 +1,47 @@
-### GET request to example server
-GET https://examples.http-client.intellij.net/get
-    ?generated-in=IntelliJ IDEA
+### GET all software engineers
+GET http://localhost:8080/api/v1/software-engineers
 
-###
+### GET software engineer by ID
+GET http://localhost:8080/api/v1/software-engineers/1
+
+### POST - Create a new software engineer (Success)
+POST http://localhost:8080/api/v1/software-engineers
+Content-Type: application/json
+
+{
+  "name": "Alex",
+  "techStack": "python, django, docker"
+}
+
+### POST - Create a new software engineer (Validation Failure - Blank name)
+POST http://localhost:8080/api/v1/software-engineers
+Content-Type: application/json
+
+{
+  "name": "",
+  "techStack": "Go, Kubernetes"
+}
+
+### PUT - Update a software engineer's details (Success)
+PUT http://localhost:8080/api/v1/software-engineers/1
+Content-Type: application/json
+
+{
+  "name": "James Bond",
+  "techStack": "JS, React, Node, AWS"
+}
+
+### PUT - Update a software engineer's details (Validation Failure - No changes)
+PUT http://localhost:8080/api/v1/software-engineers/2
+Content-Type: application/json
+
+{
+  "name": "Jamila",
+  "techStack": "java, Spring, Spring-boot"
+}
+
+### DELETE - Delete a software engineer
+DELETE http://localhost:8080/api/v1/software-engineers/1
+
+### GET software engineer by ID (Error - Not Found 404)
+GET http://localhost:8080/api/v1/software-engineers/999
